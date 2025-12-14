@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wedding Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ================= LOGIN ================= -->
+  <section id="loginPage" class="page active">
+    <div class="auth-box">
+      <h2>Login Wedding Planner 💍</h2>
+      <input id="loginEmail" type="email" placeholder="Email">
+      <input id="loginPassword" type="password" placeholder="Password">
+      <button onclick="login()">Login</button>
+      <p>Belum punya akun? <span class="link" onclick="showRegister()">Daftar</span></p>
+    </div>
+  </section>
+
+  <!-- ================= REGISTER ================= -->
+  <section id="registerPage" class="page">
+    <div class="auth-box">
+      <h2>Daftar Akun</h2>
+      <input id="regEmail" type="email" placeholder="Email">
+      <input id="regPassword" type="password" placeholder="Password">
+      <button onclick="register()">Daftar</button>
+      <p>Sudah punya akun? <span class="link" onclick="showLogin()">Login</span></p>
+    </div>
+  </section>
+
+  <!-- ================= APP ================= -->
+  <section id="appPage" class="page">
+
+    <nav>
+      <button onclick="showSubPage('home')">Beranda</button>
+      <button onclick="showSubPage('checklist')">Checklist</button>
+      <button onclick="showSubPage('report')">Laporan</button>
+      <button onclick="logout()">Logout</button>
+    </nav>
+
+    <!-- BERANDA -->
+    <section id="home" class="subpage active">
+      <h2>Menuju Hari Bahagia 💍</h2>
+      <p id="countdown">-</p>
+
+      <div class="progress-circle">
+        <span id="progressText">0%</span>
+      </div>
+
+      <div class="budget-box">
+        <label>Total Budget</label>
+        <input type="number" onchange="setBudget(this.value)">
+        <p>Sisa Saldo</p>
+        <strong id="remainingBudget">-</strong>
+      </div>
+    </section>
+
+    <!-- CHECKLIST -->
+    <section id="checklist" class="subpage">
+      <h2>Checklist Persiapan</h2>
+      <div id="checklistContainer"></div>
+    </section>
+
+    <!-- LAPORAN -->
+    <section id="report" class="subpage">
+      <h2>Laporan Keuangan</h2>
+
+      <div class="report-summary">
+        <div class="card"><small>Total</small><strong id="reportTotal">Rp 0</strong></div>
+        <div class="card"><small>Terpakai</small><strong id="reportUsed">Rp 0</strong></div>
+        <div class="card"><small>Sisa</small><strong id="reportRemaining">Rp 0</strong></div>
+        <div class="card"><small>Progres</small><strong id="reportPercent">0%</strong></div>
+      </div>
+
+      <div id="mobileDetail"></div>
+      <!-- Tombol download PDF -->
+      <button id="downloadPdfBtn">Download PDF</button>
+    </section>
+
+  </section>
+
+  <script src="script-data.js"></script>
+  <script src="script-auth.js"></script>
+  <script src="script-navigation.js"></script>
+  <script src="script-core.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="script-pdf.js"></script>
+</body>
+
+</html>
